@@ -25,8 +25,8 @@ products.forEach((product) => {
             </div>
 
             <div class="product-quantity-container">
-                <select>
-                    <option selected value="1">1</option>
+                <select class="js-quantity-selector-${product.id}">
+                    <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
                     <option value="4">4</option>
@@ -41,7 +41,7 @@ products.forEach((product) => {
 
             <div class="product-spacer"></div>
 
-            <div class="added-to-cart">
+            <div class="added-to-cart js-added-to-cart-${product.id}">
                 <img src="images/icons/checkmark.png">
                 Added
             </div>
@@ -58,8 +58,12 @@ document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     button.addEventListener('click', () => {
-        
-        const productId = button.dataset.productId;
+
+       const productId = button.dataset.productId;
+
+        const selectElement = document.querySelector(`.js-quantity-selector-${productId}`);
+        const selectedValue = Number(selectElement.value);
+        console.log(selectedValue);
 
         let matchingItem;
         cart.forEach((item) => {    
@@ -69,14 +73,15 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
         });
 
         if (matchingItem) {
-            matchingItem.quantity += 1;
+            matchingItem.quantity += selectedValue;
         } else {
             cart.push({
-                productId: productId,
-                quantity: 1
+                product: productId,
+                quantity: selectedValue
             });
         }
 
+        console.log(cart);
         let cartQuantity = 0;
 
         cart.forEach((item) => {
@@ -84,5 +89,12 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
         });
 
         document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+
+       const message =  document.querySelector(`.js-added-to-cart-${productId}`);
+       message.classList.add('added-message');
+
+       setTimeout(() => {
+        message.classList.remove('added-message')
+       }, 2000);
     });
 });
