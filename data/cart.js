@@ -27,5 +27,5 @@ export const cart = [];
     setTimeout(() => {
         message.classList.remove('added-message')
     }, 2000);
-
 }
+
