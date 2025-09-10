@@ -1,4 +1,4 @@
-export const cart = [{
+export let cart = [{
     productId: 'id3',
     quantity: 2
 }, {
@@ -33,6 +33,17 @@ export const cart = [{
     setTimeout(() => {
         message.classList.remove('added-message')
     }, 2000);
+};
 
+export function removeFromCart(productId) {
+    const newCart = [];
+    
+    cart.forEach((cartItem) => {
+        if(cartItem.productId !== productId) {
+            newCart.push(cartItem);
+        }
+    });
+
+    cart = newCart;
 }
 
