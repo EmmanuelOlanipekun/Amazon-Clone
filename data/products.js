@@ -1,5 +1,20 @@
 const products = [
   {
+    id: "id3",
+    image: "images/products/RA FC 25.jpg",
+    name: "Men's Full-Zip Hooded Fleece Sweatshirt",
+    rating: {
+      stars: 4.5,
+      count: 3157
+    },
+    priceCents: 2400,
+    keywords: [
+      "sweaters",
+      "hoodies",
+      "apparel",
+      "mens"
+    ]
+  },{
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     image: "images/products/athletic-cotton-socks-6-pairs.jpg",
     name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
@@ -655,6 +670,36 @@ const products = [
       "hoodies",
       "apparel",
       "mens"
+    ]
+  }, {
+    id: "id1",
+    image: "images/products/backpack.jpg",
+    name: "Black backpack",
+    rating: {
+      stars: 4.5,
+      count: 136
+    },
+    priceCents: 24000,
+    keywords: [
+      "backpack",
+      "black",
+      "school backpack",
+      "bags"
+    ]
+  }, {
+    id: "id2",
+    image: "images/products/umbrella.jpg",
+    name: "Grey umbrella",
+    rating: {
+      stars: 3.5,
+      count: 3157
+    },
+    priceCents: 1700,
+    keywords: [
+      "umbrellas",
+      "rain",
+      "small umbrella",
+      "gray"
     ]
   }
 ];
