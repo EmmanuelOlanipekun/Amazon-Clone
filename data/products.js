@@ -1,4 +1,4 @@
-const products = [
+export const products = [
   {
     id: "id6",
     image: "images/products/sony-ps5.jpg.webp",
