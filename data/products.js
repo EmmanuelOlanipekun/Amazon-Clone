@@ -37,7 +37,7 @@ export const products = [
       stars: 4.5,
       count: 3157
     },
-    priceCents: 9000,
+    priceCents: 99900,
     keywords: [
       "Apple",
       "iphone",

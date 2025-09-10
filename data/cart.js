@@ -1,4 +1,10 @@
-export const cart = [];
+export const cart = [{
+    productId: 'id3',
+    quantity: 2
+}, {
+    productId: 'id4',
+    quantity: 2
+}];
 
  export function addToCart(productId) {
     let matchingItem;
@@ -27,5 +33,6 @@ export const cart = [];
     setTimeout(() => {
         message.classList.remove('added-message')
     }, 2000);
+
 }
 
