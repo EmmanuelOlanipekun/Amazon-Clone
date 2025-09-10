@@ -47,7 +47,7 @@ const products = [
   },{
     id: "id3",
     image: "images/products/EA FC 25.jpg",
-    name: "EA FC 25: PS5 Eitiond",
+    name: "EA FC 25: XBOX One Edition",
     rating: {
       stars: 4.0,
       count: 13000
@@ -56,7 +56,7 @@ const products = [
     keywords: [
       "Fifa",
       "Ea Fc",
-      "ps5",
+      "Xbox",
       "game"
     ]
   },{
@@ -748,3 +748,4 @@ const products = [
     ]
   }
 ];
+
