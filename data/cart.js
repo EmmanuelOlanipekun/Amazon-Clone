@@ -1,2 +1,31 @@
 export const cart = [];
 
+ export function addToCart(productId) {
+    let matchingItem;
+
+    const selectElement = document.querySelector(`.js-quantity-selector-${productId}`);
+    const selectedValue = Number(selectElement.value);
+
+    cart.forEach((cartItem) => {    
+        if(productId === cartItem.productId) {
+            matchingItem = cartItem;
+        }
+    });
+
+    if (matchingItem) {
+        matchingItem.quantity += selectedValue;
+    } else {
+        cart.push({
+            product: productId,
+            quantity: selectedValue
+        });
+    }
+
+    const message =  document.querySelector(`.js-added-to-cart-${productId}`);
+    message.classList.add('added-message');
+
+    setTimeout(() => {
+        message.classList.remove('added-message')
+    }, 2000);
+
+}
