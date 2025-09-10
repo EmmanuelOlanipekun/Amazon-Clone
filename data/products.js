@@ -1,18 +1,63 @@
 const products = [
   {
-    id: "id3",
-    image: "images/products/RA FC 25.jpg",
-    name: "Men's Full-Zip Hooded Fleece Sweatshirt",
+    id: "id6",
+    image: "images/products/sony-ps5.jpg.webp",
+    name: "Sony PlayStation5 Gaming Console",
+    rating: {
+      stars: 4.5,
+      count: 31570
+    },
+    priceCents: 90000,
+    keywords: [
+      "console",
+      "sony",
+      "ps5",
+      "gaming"
+    ]
+  },{
+    id: "id5",
+    image: "images/products/PS5 Controller.jpg",
+    name: "PS5 Controller",
+    rating: {
+      stars: 5.0,
+      count: 9000
+    },
+    priceCents: 20000,
+    keywords: [
+      "ps5",
+      "controller",
+      "joystick",
+      "console"
+    ]
+  },{
+    id: "id4",
+    image: "images/products/apple-iphone-15(128GB).jpg",
+    name: "iPhone 15 128GB: 5G Mobile Phone",
     rating: {
       stars: 4.5,
       count: 3157
     },
-    priceCents: 2400,
+    priceCents: 9000,
     keywords: [
-      "sweaters",
-      "hoodies",
-      "apparel",
-      "mens"
+      "Apple",
+      "iphone",
+      "phones",
+      "15"
+    ]
+  },{
+    id: "id3",
+    image: "images/products/EA FC 25.jpg",
+    name: "EA FC 25: PS5 Eitiond",
+    rating: {
+      stars: 4.0,
+      count: 13000
+    },
+    priceCents: 7000,
+    keywords: [
+      "Fifa",
+      "Ea Fc",
+      "ps5",
+      "game"
     ]
   },{
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
