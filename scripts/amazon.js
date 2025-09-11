@@ -3,6 +3,7 @@ import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
 let productsHTML = '';
+updateCartQuantity();
 
 
 products.forEach((product) => {
@@ -69,7 +70,7 @@ function updateCartQuantity() {
         cartQuantity += cartItem.quantity; 
     });
 
-    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+    document.querySelector('.js-cart-quantity').innerHTML = `${cartQuantity}`;
 }
 
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {

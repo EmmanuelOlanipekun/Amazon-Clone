@@ -53,7 +53,7 @@ export function removeFromCart(productId) {
     });
 
     cart = newCart;
-    localStorage.removeItem('cart')
+    localStorage.removeItem('cart');
 
     saveToLocalStorage();
 }
