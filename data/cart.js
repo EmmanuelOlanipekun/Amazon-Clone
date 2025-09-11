@@ -1,12 +1,18 @@
-export let cart = [{
-    productId: 'id3',
-    quantity: 2
-}, {
-    productId: 'id4',
-    quantity: 2
-}];
+export let cart = JSON.parse(localStorage.getItem('cart')) 
 
- export function addToCart(productId) {
+console.log(JSON.parse(localStorage.getItem('cart')));
+
+
+if(!cart) {
+    cart =  [];
+}
+
+function saveToLocalStorage() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}   
+    
+
+export function addToCart(productId) {
     let matchingItem;
 
     const selectElement = document.querySelector(`.js-quantity-selector-${productId}`);
@@ -22,7 +28,7 @@ export let cart = [{
         matchingItem.quantity += selectedValue;
     } else {
         cart.push({
-            product: productId,
+            productId: productId,
             quantity: selectedValue
         });
     }
@@ -33,6 +39,8 @@ export let cart = [{
     setTimeout(() => {
         message.classList.remove('added-message')
     }, 2000);
+
+    saveToLocalStorage();
 };
 
 export function removeFromCart(productId) {
@@ -45,5 +53,8 @@ export function removeFromCart(productId) {
     });
 
     cart = newCart;
+    localStorage.removeItem('cart')
+
+    saveToLocalStorage();
 }
 
