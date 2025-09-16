@@ -1,3 +1,5 @@
+import { deliveryOptions } from "./deliveryOptions.js";
+
 export let cart = JSON.parse(localStorage.getItem('cart')) 
 
 console.log(JSON.parse(localStorage.getItem('cart')));
@@ -29,7 +31,8 @@ export function addToCart(productId) {
     } else {
         cart.push({
             productId: productId,
-            quantity: selectedValue
+            quantity: selectedValue,
+            deliveryOptionId: '1'
         });
     }
 
