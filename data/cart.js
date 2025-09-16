@@ -16,6 +16,7 @@ function saveToLocalStorage() {
 
 export function addToCart(productId) {
     let matchingItem;
+    const deliveryOptionId = deliveryOptions.id
 
     const selectElement = document.querySelector(`.js-quantity-selector-${productId}`);
     const selectedValue = Number(selectElement.value);
@@ -61,3 +62,16 @@ export function removeFromCart(productId) {
     saveToLocalStorage();
 }
 
+export function updateDeliveryOption(productId, deliveryOptionId) {
+    let matchingItem;
+
+    cart.forEach((cartItem) => {    
+        if(productId === cartItem.productId) {
+            matchingItem = cartItem;
+        }
+    });
+
+    matchingItem.deliveryOptionId = deliveryOptionId;
+
+    saveToLocalStorage();
+}
