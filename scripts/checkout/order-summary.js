@@ -5,6 +5,7 @@ import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOptions.j
 //Default exports takes no {}.
 import {formatCurrency} from '../utils/money.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
+import { renderPaymentSummary } from './payment-summary.js';
 
 
 export function renderOrderSummary () {
@@ -130,6 +131,8 @@ export function renderOrderSummary () {
 
     const productContainer = document.querySelector(`.js-cart-item-container-${productId}`);   
     productContainer.remove();
+
+     renderPaymentSummary();
     });
   });
 
@@ -138,7 +141,8 @@ export function renderOrderSummary () {
       const {productId, deliveryOptionId} = element.dataset;
       updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
-    })
+      renderPaymentSummary();
+    });
   });
 }
 
