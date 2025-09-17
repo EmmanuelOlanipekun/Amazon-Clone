@@ -6,11 +6,11 @@ import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOptions.j
 import {formatCurrency} from '../utils/money.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 import { renderPaymentSummary } from './payment-summary.js';
-
+import { renderCheckoutHeader } from './checkoutHeader.js';
 
 export function renderOrderSummary () {
   let cartSummaryHTML = '';
-  updateCheckOutQuantity();
+
 
   cart.forEach((cartItem) => {
 
@@ -111,16 +111,6 @@ export function renderOrderSummary () {
     return html;
   }
 
-  function updateCheckOutQuantity() {
-    let checkOutQuantity = 0;
-
-    cart.forEach((cartItem) => {
-      checkOutQuantity += cartItem.quantity; 
-    });
-
-    document.querySelector('.js-cart-quantity-header').innerHTML = `Checkout (${checkOutQuantity} items)`;
-  }
-
 
   document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
 
@@ -133,6 +123,7 @@ export function renderOrderSummary () {
     productContainer.remove();
 
      renderPaymentSummary();
+     renderCheckoutHeader();
     });
   });
 
