@@ -1,12 +1,17 @@
 import { deliveryOptions } from "./deliveryOptions.js";
 
-export let cart = JSON.parse(localStorage.getItem('cart')) 
+export let cart;
 
-console.log(JSON.parse(localStorage.getItem('cart')));
+loadFromStorage();
 
+export function loadFromStorage() {
+    cart  = JSON.parse(localStorage.getItem('cart')) 
 
-if(!cart) {
-    cart =  [];
+    console.log(JSON.parse(localStorage.getItem('cart')));
+
+    if(!cart) {
+        cart =  [];
+    }
 }
 
 function saveToLocalStorage() {
@@ -14,9 +19,9 @@ function saveToLocalStorage() {
 }   
     
 
-export function addToCart(productId) {
+export function addToCart(productId,) {
     let matchingItem;
-    const deliveryOptionId = deliveryOptions.id
+    const deliveryOptionId = '3';
 
     const selectElement = document.querySelector(`.js-quantity-selector-${productId}`);
     const selectedValue = Number(selectElement.value);
@@ -33,7 +38,7 @@ export function addToCart(productId) {
         cart.push({
             productId: productId,
             quantity: selectedValue,
-            deliveryOptionId: '1'
+            deliveryOptionId: deliveryOptionId
         });
     }
 
