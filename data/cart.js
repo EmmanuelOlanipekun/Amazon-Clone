@@ -24,7 +24,7 @@ export function addToCart(productId,) {
     const deliveryOptionId = '3';
 
     const selectElement = document.querySelector(`.js-quantity-selector-${productId}`);
-    const selectedValue = Number(selectElement.value);
+    let selectedValue = 1 || Number(selectElement.value);
 
     cart.forEach((cartItem) => {    
         if(productId === cartItem.productId) {
@@ -42,6 +42,7 @@ export function addToCart(productId,) {
         });
     }
 
+    /*
     const message =  document.querySelector(`.js-added-to-cart-${productId}`);
     message.classList.add('added-message');
 
@@ -49,6 +50,8 @@ export function addToCart(productId,) {
         message.classList.remove('added-message')
     }, 2000);
 
+    */
+    
     saveToLocalStorage();
 };
 

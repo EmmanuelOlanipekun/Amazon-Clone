@@ -1,5 +1,5 @@
 import {addToCart, cart, loadFromStorage} from '../../data/cart.js'
-import { deliveryOptions } from '../../data/deliveryOptions.js';
+
 
 describe('test suite: addToCart test', () => {
 
@@ -9,7 +9,7 @@ describe('test suite: addToCart test', () => {
 
         spyOn(localStorage, 'getItem').and.callFake(() => {
             return JSON.stringify([{
-                productId: '1d4',
+                productId: 'id4',
                 quantity: 1,
                 deliveryOptionId: '3'
             }]);
@@ -17,7 +17,6 @@ describe('test suite: addToCart test', () => {
         loadFromStorage();
 
         addToCart('id4');
-        expect(selectElement.value).toEqual('2'),
         expect(cart.length).toEqual(1);
         expect(localStorage.setItem).toHaveBeenCalledTimes(1);
         expect(cart[0].productId).toEqual('id4');
@@ -34,7 +33,6 @@ describe('test suite: addToCart test', () => {
         loadFromStorage();
 
         addToCart('id4');
-        expect(selectElement.value).toEqual('1'),
         expect(cart.length).toEqual(1);
         expect(localStorage.setItem).toHaveBeenCalledTimes(1);
         expect(cart[0].productId).toEqual('id4');

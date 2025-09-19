@@ -1,0 +1,71 @@
+import {renderOrderSummary} from "../../scripts/checkout/order-summary.js";
+import {loadFromStorage, cart} from '../../data/cart.js';
+
+describe('test suite: renderOrderSummary', () => {
+
+    
+    const productId1 = 'id4';
+    const productId2 = 'id3';
+
+    //Before each hook
+    beforeEach(() => {
+        spyOn(localStorage, 'setItem');
+
+          document.querySelector('.js-test-container').innerHTML = `
+            <div class= "js-order-summary"></div>
+            <div class= "js-payment-summary"></div>
+            <div class= "js-checkout-header"></div>
+        `;
+
+        spyOn(localStorage, 'getItem').and.callFake(() => {
+            return JSON.stringify([{
+                productId: productId1,
+                quantity: 1,
+                deliveryOptionId: '3'
+            }, {
+                productId: productId2,
+                quantity: 1,
+                deliveryOptionId: '2'
+            }]);
+        });
+
+        loadFromStorage();
+
+        renderOrderSummary();
+    })
+
+    it('displays the cart', () => {
+
+        expect(
+            document.querySelectorAll('.js-cart-item-container-test').length
+        ).toEqual(2);
+        expect(
+            document.querySelector(`.js-product-quantity-test-${productId1}`).innerText
+        ).toContain('Quantity: 1');
+         expect(
+            document.querySelector(`.js-product-quantity-test-${productId2}`).innerText
+        ).toContain('Quantity: 1');
+    });
+
+    it('removes a product from the cart', () => {
+
+        document.querySelector(`.js-delete-link-test-${productId1}`).click();
+
+        expect(
+            document.querySelectorAll('.js-cart-item-container-test').length
+        ).toEqual(1);
+        expect(
+            document.querySelector(`.js-cart-item-container-${productId1}`)
+        ).toEqual(null);
+         expect(
+            document.querySelector(`.js-cart-item-container-${productId2}`)
+        ).not.toEqual(null);
+        expect(cart.length).toEqual(1);
+        expect(cart[0].productId).toEqual(productId2);        
+    });
+
+    //after each hook
+    afterEach(() => {
+        document.querySelector('.js-test-container').innerHTML = '';
+    })
+});
