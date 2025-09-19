@@ -19,12 +19,12 @@ function saveToLocalStorage() {
 }   
     
 
-export function addToCart(productId,) {
+export function addToCart(productId) {
     let matchingItem;
     const deliveryOptionId = '3';
 
     const selectElement = document.querySelector(`.js-quantity-selector-${productId}`);
-    let selectedValue = 1 || Number(selectElement.value);
+    const selectedValue = selectElement ? Number(selectElement.value) || 1 : 1;;
 
     cart.forEach((cartItem) => {    
         if(productId === cartItem.productId) {
