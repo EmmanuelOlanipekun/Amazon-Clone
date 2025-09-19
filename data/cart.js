@@ -1,5 +1,3 @@
-import { deliveryOptions } from "./deliveryOptions.js";
-
 export let cart;
 
 loadFromStorage();
@@ -24,7 +22,7 @@ export function addToCart(productId) {
     const deliveryOptionId = '3';
 
     const selectElement = document.querySelector(`.js-quantity-selector-${productId}`);
-    const selectedValue = selectElement ? Number(selectElement.value) || 1 : 1;;
+    const selectedValue = selectElement ? Number(selectElement.value) || 1 : 1;
 
     cart.forEach((cartItem) => {    
         if(productId === cartItem.productId) {
@@ -42,15 +40,13 @@ export function addToCart(productId) {
         });
     }
 
-    /*
+    
     const message =  document.querySelector(`.js-added-to-cart-${productId}`);
     message.classList.add('added-message');
 
     setTimeout(() => {
         message.classList.remove('added-message')
     }, 2000);
-
-    */
     
     saveToLocalStorage();
 };
