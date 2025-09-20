@@ -9,8 +9,8 @@ export function renderCheckoutHeader() {
     });
 
     const html = `
-        Checkout (<a class="return-to-home-link"
-        href="amazon.html">${checkOutQuantity} items</a>)
+      Checkout (<a class="return-to-home-link"
+      href="amazon.html">${checkOutQuantity} items</a>)
        
     `;
 

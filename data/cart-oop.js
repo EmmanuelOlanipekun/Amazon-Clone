@@ -10,7 +10,7 @@ function Cart(localStorageKey) {
                     productId: 'id4',
                     quantity: 1,
                     deliveryOptionId: '3'
-            }];
+                }];
             }
         },
 
@@ -81,9 +81,6 @@ const businessCart = Cart('cart-business');
 
 cart.loadFromStorage(); 
 businessCart.loadFromStorage();
-
-console.log(cart);
-console.log(businessCart);
 
 
 
