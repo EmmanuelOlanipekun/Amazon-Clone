@@ -1,6 +1,6 @@
 //Named exports take the {}.
 import {cart, removeFromCart, updateDeliveryOption} from '../../data/cart.js';
-import {getProduct, products} from '../../data/products.js';
+import {getProduct} from '../../data/products.js';
 import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOptions.js';
 //Default exports takes no {}.
 import {formatCurrency} from '../utils/money.js';
@@ -44,7 +44,7 @@ export function renderOrderSummary () {
               ${matchingProduct.name}
             </div>
             <div class="product-price">
-              $${formatCurrency(matchingProduct.priceCents)}
+              $${matchingProduct.getPrice()}
             </div>
             <div class="product-quantity js-product-quantity-test-${matchingProduct.id}">
               <span>

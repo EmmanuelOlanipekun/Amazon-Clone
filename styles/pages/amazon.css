@@ -120,6 +120,7 @@
 .product-price {
   font-weight: 700;
   margin-bottom: 10px;
+  color: rgb(126, 120, 120);
 }
 
 .product-quantity-container {

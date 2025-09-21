@@ -4,9 +4,6 @@ loadFromStorage();
 
 export function loadFromStorage() {
     cart  = JSON.parse(localStorage.getItem('cart')) 
-
-    console.log(JSON.parse(localStorage.getItem('cart')));
-
     if(!cart) {
         cart =  [];
     }

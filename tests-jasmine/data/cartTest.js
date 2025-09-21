@@ -12,8 +12,8 @@ describe('test suite: addToCart test', () => {
 
         spyOn(localStorage, 'getItem').and.callFake(() => {
             return JSON.stringify([{
-                productId: 'id4',
-                quantity:  1,
+                productId: productId3,
+                quantity: 1,
                 deliveryOptionId: '3'
             }]);
         });
@@ -43,3 +43,4 @@ describe('test suite: addToCart test', () => {
         expect(cart[0].quantity).toEqual(1);
     })
 })
+
