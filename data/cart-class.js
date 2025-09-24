@@ -1,5 +1,5 @@
 //Use PascalCase for variables that generate objects
-class Cart {
+export class Cart {
 
     cartItems;
     #localStorageKey;
