@@ -12,6 +12,10 @@ describe('test suite: renderOrderSummary', () => {
         });
     });
 
+    beforeAll(async () => {
+     await loadProductsFetch();
+    });
+
     //Before each hook
     beforeEach(() => {
         spyOn(localStorage, 'setItem');

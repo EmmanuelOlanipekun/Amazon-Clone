@@ -10,6 +10,7 @@ function renderProductsGrid() {
 
 
     products.forEach((product) => {
+
         productsHTML +=
         `
             <div class="product-container">
@@ -47,9 +48,9 @@ function renderProductsGrid() {
                         <option value="9">9</option>
                         <option value="10">10</option>
                     </select>
-            </div>
+                </div>
 
-            ${product.extraInfoHTML()}
+                ${product.extraInfoHTML()}
 
                 <div class="product-spacer"></div>
 
@@ -64,6 +65,7 @@ function renderProductsGrid() {
                 </button>
             </div>
         `;
+        updateCartQuantity();
     });
 
     document.querySelector('.js-products-grid').innerHTML = productsHTML;

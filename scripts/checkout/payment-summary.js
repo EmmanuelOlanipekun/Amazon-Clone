@@ -1,5 +1,5 @@
 import { cart } from "../../data/cart.js";
-import { getProduct, products } from "../../data/products.js";
+import { getProduct } from "../../data/products.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
 import { formatCurrency } from "../utils/money.js";
 import { addOrder } from "../../data/orders.js";
@@ -22,7 +22,6 @@ export function renderPaymentSummary() {
     const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
     const taxCents = totalBeforeTaxCents * 0.1;
     const totalCents = totalBeforeTaxCents + taxCents;
-
 
     const paymentSummaryHTML = `
         <div class="payment-summary-title">

@@ -2,7 +2,7 @@ export let cart;
 
 loadFromStorage();
 
-export function loadFromStorage() {
+export async function loadFromStorage() {
     cart  = JSON.parse(localStorage.getItem('cart')) 
     if(!cart) {
         cart =  [];
@@ -38,15 +38,18 @@ export function addToCart(productId) {
     }
 
     
-    const message =  document.querySelector(`.js-added-to-cart-${productId}`);
-    message.classList.add('added-message');
+   function addToCartMessage() {
+        const message =  document.querySelector(`.js-added-to-cart-${productId}`);
+        message.classList.add('added-message');
 
-    setTimeout(() => {
-        message.classList.remove('added-message')
-    }, 2000);
+        setTimeout(() => {
+            message.classList.remove('added-message')
+        }, 2000);
+    }
     
+    addToCartMessage();
     saveToLocalStorage();
-};
+}
 
 export function removeFromCart(productId) {
     const newCart = [];
@@ -77,14 +80,5 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
     saveToLocalStorage();
 }
 
-export function loadCart(fun) {
-  const xhr = new XMLHttpRequest();
 
-  xhr.addEventListener('load', () => {
-    console.log(xhr.response);
-    fun();
-  })
 
-  xhr.open('GET', 'https://supersimplebackend.dev/cart');
-  xhr.send();
-}
