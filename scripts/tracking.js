@@ -43,7 +43,7 @@ async function loadPage() {
         <img class="product-image" src="${product.image}">
         <div class="progress-labels-container">
         <div class="progress-label">
-            ${percentProgress < 50 ? 'current-status' : ''}
+            ${percentProgress < 50 ? 'Current-status' : ''}
             Preparing
         </div>
         <div class="progress-label current-status">
@@ -51,7 +51,7 @@ async function loadPage() {
             Shipped
         </div>
         <div class="progress-label">
-            ${percentProgress >= 100 ? "current-status" : ''}
+            ${percentProgress >= 100 ? "Current-status" : ''}
             Delivered
         </div>
         </div>
